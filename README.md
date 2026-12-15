@@ -225,8 +225,7 @@ In addition to returning the `403` error, `file-transmission` will log details o
 #### Option #3: start each `file-transmission` dependency individually with sbt and relevant local code
 - In the `file-transmission` repository, execute the below to start the application with required configuration:
     ```
-    sbt "run 9575 -DcallbackValidation.allowedProtocols="http,https" -DmdgEndpoint="http://localhost:9576/mdg-stub/request" -DuserAgentFilter.allowedUserAgents="file-transmission-acceptance-tests""
-    ```
+    sbt "run 9575 -DcallbackValidation.allowedProtocols="http,https" -DmdgEndpoint="http://localhost:9576/mdg-stub/request" -DuserAgentFilter.allowedUserAgents="file-transmission-acceptance-tests -Dapplication.router=testOnlyDoNotUseInAppConf.Routes""    ```
 - In the `mdg-stub` repository, execute the below to start the application:
     ```
     sbt "run 9576"
